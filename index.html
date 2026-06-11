@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qianhui (Zoe) Sun | Academic Resume</title>
+  <style>
+    :root {
+      --ink: #17211f;
+      --muted: #66736f;
+      --paper: #fbfaf7;
+      --line: #d8ded9;
+      --forest: #20483f;
+      --mint: #d9eee5;
+      --coral: #e07255;
+      --gold: #c99a3b;
+      --blue: #426b8a;
+      --white: #ffffff;
+      --shadow: 0 20px 45px rgba(26, 39, 36, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(217, 238, 229, 0.72), rgba(251, 250, 247, 0) 360px),
+        var(--paper);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-shell {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      backdrop-filter: blur(16px);
+      background: rgba(251, 250, 247, 0.82);
+      border-bottom: 1px solid rgba(216, 222, 217, 0.75);
+    }
+
+    .nav {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 760;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background: var(--forest);
+      font-size: 14px;
+      flex: 0 0 auto;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      padding: 9px 10px;
+      border-radius: 8px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background: var(--mint);
+      color: var(--forest);
+      outline: none;
+    }
+
+    main {
+      padding: 40px 0 80px;
+    }
+
+    .hero {
+      min-height: min(640px, calc(100vh - 94px));
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+      gap: 48px;
+      align-items: center;
+      padding-bottom: 34px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--forest);
+      font-size: 14px;
+      font-weight: 720;
+      margin: 0 0 20px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      background: var(--coral);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 780px;
+      font-size: clamp(44px, 7vw, 88px);
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 690px;
+      margin: 24px 0 0;
+      color: #3d4946;
+      font-size: clamp(18px, 2vw, 22px);
+      line-height: 1.58;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .button {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--forest);
+      font-weight: 740;
+    }
+
+    .button.primary {
+      color: var(--white);
+      background: var(--forest);
+      box-shadow: 0 12px 24px rgba(32, 72, 63, 0.18);
+    }
+
+    .button.secondary {
+      color: var(--forest);
+      background: rgba(255, 255, 255, 0.68);
+    }
+
+    .button svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+    }
+
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 38px;
+      max-width: 650px;
+    }
+
+    .stat {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--forest);
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+      margin-top: 8px;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 500px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .portrait-panel {
+      min-height: 210px;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(135deg, rgba(32, 72, 63, 0.94), rgba(66, 107, 138, 0.82)),
+        var(--forest);
+    }
+
+    .portrait {
+      width: 144px;
+      height: 144px;
+      border-radius: 50%;
+      border: 8px solid rgba(255, 255, 255, 0.28);
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 50% 34%, #f3d7c6 0 23%, transparent 24%),
+        radial-gradient(circle at 50% 84%, #284d46 0 38%, transparent 39%),
+        radial-gradient(circle at 50% 48%, #f2c6ad 0 42%, transparent 43%),
+        #d7e8df;
+      box-shadow: 0 24px 42px rgba(15, 35, 31, 0.28);
+      font-size: 0;
+    }
+
+    .visual-body {
+      padding: 24px;
+    }
+
+    .visual-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+    }
+
+    .visual-title h2 {
+      margin: 0;
+      font-size: 25px;
+      line-height: 1.2;
+    }
+
+    .availability {
+      flex: 0 0 auto;
+      border: 1px solid #b9cec5;
+      color: var(--forest);
+      background: #edf7f2;
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 740;
+      white-space: nowrap;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .timeline-item time {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 760;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: #43514d;
+      line-height: 1.5;
+    }
+
+    .section {
+      padding: 34px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+      margin-bottom: 26px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.08;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 720px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      min-height: 230px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.76);
+    }
+
+    .card small {
+      display: block;
+      color: var(--coral);
+      font-weight: 780;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      line-height: 1.24;
+    }
+
+    .card p {
+      margin: 0;
+      color: #4d5a56;
+      line-height: 1.6;
+    }
+
+    .resume-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .resume-row {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 26px;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .resume-row:first-child {
+      border-top: 0;
+    }
+
+    .resume-row time {
+      color: var(--blue);
+      font-weight: 760;
+    }
+
+    .resume-row h3 {
+      margin: 0 0 8px;
+      font-size: 21px;
+    }
+
+    .resume-row p {
+      margin: 0;
+      color: #4b5754;
+      line-height: 1.65;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      border: 1px solid #cbd7d1;
+      border-radius: 999px;
+      padding: 9px 12px;
+      background: rgba(255, 255, 255, 0.72);
+      color: #34413d;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .contact-band {
+      margin-top: 42px;
+      padding: 32px;
+      border-radius: 8px;
+      color: var(--white);
+      background:
+        linear-gradient(135deg, rgba(32, 72, 63, 0.98), rgba(66, 107, 138, 0.92)),
+        var(--forest);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .contact-band h2 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+
+    .contact-band p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.6;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .contact-links a {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 10px 13px;
+      background: rgba(255, 255, 255, 0.1);
+      font-weight: 720;
+      white-space: nowrap;
+    }
+
+    footer {
+      padding: 24px 0 44px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 920px) {
+      .hero,
+      .section-header,
+      .contact-band {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 0;
+        padding-top: 16px;
+      }
+
+      .hero-visual {
+        min-height: auto;
+      }
+
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .contact-links {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .site-shell {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 0;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+        gap: 2px;
+      }
+
+      main {
+        padding-top: 32px;
+      }
+
+      h1 {
+        font-size: 48px;
+        line-height: 1;
+      }
+
+      .hero-copy {
+        font-size: 18px;
+      }
+
+      .quick-stats,
+      .grid,
+      .resume-row,
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+
+      .visual-title {
+        flex-direction: column;
+      }
+
+      .contact-band {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="site-shell nav" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Qianhui Sun home">
+        <span class="brand-mark">QS</span>
+        <span>Qianhui Sun</span>
+      </a>
+      <div class="nav-links">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Publications</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="site-shell">
+    <section class="hero" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow">Education Researcher | TESOL Practitioner</p>
+        <h1 id="intro-title">Qianhui (Zoe) Sun</h1>
+        <p class="hero-copy">
+          Corpus Linguistics PhD Candidate at the University of Edinburgh, working across
+          TESOL, AI-supported language education, data-driven learning, and curriculum
+          materials design. I connect research, teaching, corpus tools, and digital learning
+          practice across higher education and language classrooms.
+        </p>
+        <div class="actions" aria-label="Resume actions">
+          <a class="button primary" href="#contact">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5zm2.5-.8a.8.8 0 0 0-.8.8v.7l6.3 4.1 6.3-4.1v-.7a.8.8 0 0 0-.8-.8zm11.8 3.5-5.8 3.8a1 1 0 0 1-1.1 0L5.7 9.2v8.3c0 .4.4.8.8.8h11c.4 0 .8-.4.8-.8z"/></svg>
+            Contact Me
+          </a>
+          <a class="button secondary" href="Qianhui_Sun_English_Resume.pdf" aria-label="Download CV">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 4a1 1 0 1 1 2 0v8.6l2.3-2.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4l2.3 2.3zm-5 13a1 1 0 0 1 1 1v1h10v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1"/></svg>
+            Download CV
+          </a>
+        </div>
+        <div class="quick-stats" aria-label="Highlights">
+          <div class="stat">
+            <strong>6</strong>
+            <span>Selected publications and manuscripts</span>
+          </div>
+          <div class="stat">
+            <strong>8+</strong>
+            <span>Teaching, research, and student support roles</span>
+          </div>
+          <div class="stat">
+            <strong>2</strong>
+            <span>Native Chinese varieties plus academic English</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-visual" aria-label="Professional profile summary">
+        <div class="portrait-panel">
+          <div class="portrait" role="img" aria-label="Stylized professional portrait placeholder"></div>
+        </div>
+        <div class="visual-body">
+          <div class="visual-title">
+            <h2>Corpus linguistics, TESOL, and GenAI education</h2>
+            <span class="availability">Edinburgh, UK</span>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <time>2026</time>
+              <p>Associate Tutor supervising postgraduate dissertations at Moray House, University of Edinburgh.</p>
+            </div>
+            <div class="timeline-item">
+              <time>2025-26</time>
+              <p>Teaching Assistant at Edinburgh Futures Institute for Python, data analysis, visualization, and introductory machine learning.</p>
+            </div>
+            <div class="timeline-item">
+              <time>2023-now</time>
+              <p>PhD research on integrating corpora and corpus tools into English language learning and classroom materials.</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="experience" class="section" aria-labelledby="experience-title">
+      <div class="section-header">
+        <h2 id="experience-title">Experience</h2>
+        <p>
+          Teaching, research, student representation, residence support, and digital design
+          experience across the UK, China, Australia, and the US.
+        </p>
+      </div>
+      <div class="resume-list">
+        <article class="resume-row">
+          <time>Feb 2026 - Present</time>
+          <div>
+            <h3>Associate Tutor (Dissertation Supervisor), Moray House School of Education and Sport</h3>
+            <p>Supervise and mark postgraduate dissertations, advising students on research design, data collection, structure, academic writing, and argument development.</p>
+          </div>
+        </article>
+        <article class="resume-row">
+          <time>Sep 2025 - Sep 2026</time>
+          <div>
+            <h3>Teaching Assistant, Edinburgh Futures Institute, University of Edinburgh</h3>
+            <p>Support workshops and seminars for a data-focused course covering Python programming, data processing, visualization, and introductory machine learning concepts.</p>
+          </div>
+        </article>
+        <article class="resume-row">
+          <time>Oct 2025 - Sep 2026</time>
+          <div>
+            <h3>Elected PGR Representative, Edinburgh University Students' Association</h3>
+            <p>Represent postgraduate research students, synthesize feedback, and communicate issues around academic provision, research support, and wellbeing.</p>
+          </div>
+        </article>
+        <article class="resume-row">
+          <time>Jun 2022 - Present</time>
+          <div>
+            <h3>Freelance Web Designer, Remote Collaboration</h3>
+            <p>Customize website pages using templates, visual design platforms, and HTML/CSS-based structures; collaborate with stakeholders to adapt layouts and revise content.</p>
+          </div>
+        </article>
+        <article class="resume-row">
+          <time>2020 - 2022</time>
+          <div>
+            <h3>English Teaching Roles, China</h3>
+            <p>Taught public high school English, IELTS reading and listening, oral English for flight attendant training, and university-level English learning support.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <div class="section-header">
+        <h2 id="projects-title">Selected Publications</h2>
+        <p>
+          A compact selection from in-press, under-review, published, and edited-volume work
+          on generative AI, TESOL, corpus-informed pedagogy, and language education.
+        </p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <small>In press</small>
+          <h3>Language Teaching</h3>
+          <p>Rethinking the role of teachers in generative AI-supported task-based language teaching.</p>
+        </article>
+        <article class="card">
+          <small>In press</small>
+          <h3>Applied Linguistics Forum</h3>
+          <p>GenAI as a co-designer in game-informed language tasks, co-authored with L. Liu.</p>
+        </article>
+        <article class="card">
+          <small>Published</small>
+          <h3>BERA Research Intelligence</h3>
+          <p>Easing students' cognitive load when learning English in China, published in issue 166.</p>
+        </article>
+        <article class="card">
+          <small>TESOL Press</small>
+          <h3>New Ways in Teaching Visual Literacy</h3>
+          <p>Visualization of synonyms, included in an edited collection on visual literacy pedagogy.</p>
+        </article>
+        <article class="card">
+          <small>Under review</small>
+          <h3>TESL Canada Journal</h3>
+          <p>Integrating generative AI into task-based language teaching through principle-informed task design.</p>
+        </article>
+        <article class="card">
+          <small>Award</small>
+          <h3>CDCS Digital Research Prizes</h3>
+          <p>Winner, Best Small Data-Driven Project, for a data-led digital pedagogy in practice.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="section" aria-labelledby="skills-title">
+      <div class="section-header">
+        <h2 id="skills-title">Skills</h2>
+        <p>
+          Research, teaching, data, and language education skills drawn from doctoral research,
+          university teaching, dissertation supervision, and applied classroom practice.
+        </p>
+      </div>
+      <div class="chips" aria-label="Skill list">
+        <span class="chip">Mixed-methods Research</span>
+        <span class="chip">Corpus Linguistics</span>
+        <span class="chip">TESOL</span>
+        <span class="chip">Task-based Language Teaching</span>
+        <span class="chip">AI-supported Language Education</span>
+        <span class="chip">Data-driven Learning</span>
+        <span class="chip">Dissertation Supervision</span>
+        <span class="chip">Curriculum Design</span>
+        <span class="chip">Python-supported Data Analysis</span>
+        <span class="chip">Data Visualization</span>
+        <span class="chip">SPSS</span>
+        <span class="chip">AntConc</span>
+        <span class="chip">Sketch Engine</span>
+        <span class="chip">HTML / CSS Adaptation</span>
+        <span class="chip">Cantonese / Mandarin / English</span>
+      </div>
+    </section>
+
+    <section id="education" class="section" aria-labelledby="education-title">
+      <div class="section-header">
+        <h2 id="education-title">Education</h2>
+        <p>
+          Training across education, applied linguistics, TESOL, finance, statistics, and international business.
+        </p>
+      </div>
+      <div class="resume-list">
+        <article class="resume-row">
+          <time>Feb 2023 - Present</time>
+          <div>
+            <h3>PhD in Education (Corpus Linguistics), University of Edinburgh</h3>
+            <p>Research focus: integrating corpora and corpus tools into English language learning and classroom materials.</p>
+          </div>
+        </article>
+        <article class="resume-row">
+          <time>Sep 2018 - Dec 2020</time>
+          <div>
+            <h3>M.A. in Applied Linguistics (TESOL), University of Queensland</h3>
+            <p>Coursework included quantitative research, research methodology, second language acquisition, sociolinguistics, language assessment, and TESOL curriculum design.</p>
+          </div>
+        </article>
+        <article class="resume-row">
+          <time>Sep 2014 - Jun 2018</time>
+          <div>
+            <h3>B.Sc. in International Business Administration (Finance), Nebraska, USA</h3>
+            <p>Built foundations in statistics, finance, accounting, marketing, international law, business management, and quantitative analysis; graduated with distinction.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-band" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">Contact</h2>
+        <p>Available for research collaboration, TESOL and corpus linguistics projects, academic roles, and digital pedagogy work.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:S2526486@ed.ac.uk">Email</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://scholar.google.com/" target="_blank" rel="noreferrer">Scholar</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-shell">
+    <span>© 2026 Qianhui (Zoe) Sun. Built as a focused academic resume website.</span>
+  </footer>
+</body>
+</html>
